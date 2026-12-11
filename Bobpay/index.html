@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout · Binary Bit Technologies</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="site-header__inner">
+            <a href="/checkout" class="brand">
+                <span class="brand__mark">B</span>
+                <span>
+                    <span class="brand__name">Binary Bit Technologies</span>
+                    <span class="brand__meta">Audio &amp; accessories · BBT001</span>
+                </span>
+            </a>
+            <p class="header-help">
+                Need a hand? <a href="tel:+27648322246">+27 64 832 2246</a>
+            </p>
+        </div>
+    </header>
+
+    <main class="checkout-layout">
+        <!-- Product -->
+        <article class="product">
+            <div class="product__media">
+                <span class="product__flag">Best seller</span>
+                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&amp;h=600&amp;fit=crop"
+                     alt="AudioPro X1 wireless headphones in black">
+            </div>
+
+            <div class="product__body">
+                <p class="eyebrow">Wireless audio</p>
+                <h1 class="product__title">AudioPro X1 Wireless Headphones</h1>
+
+                <p class="product__description">
+                    The pair you reach for without thinking. It quiets a noisy room,
+                    stays comfortable well past hour eight, and keeps going for two days
+                    before it needs a charger.
+                </p>
+
+                <ul class="product__features">
+                    <li>
+                        <svg class="check" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        <span>Active noise cancellation that actually does something.</span>
+                    </li>
+                    <li>
+                        <svg class="check" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        <span>Around 40 hours of playback on a single charge.</span>
+                    </li>
+                    <li>
+                        <svg class="check" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        <span>Memory foam cushions that don't press on your ears.</span>
+                    </li>
+                    <li>
+                        <svg class="check" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        <span>Bluetooth 5.2, with a connection that holds.</span>
+                    </li>
+                    <li>
+                        <svg class="check" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        <span>A built-in mic for calls, so you can stay on the line.</span>
+                    </li>
+                </ul>
+
+                <div class="price">
+                    <span class="price__now"><span class="cur">R</span>999.99</span>
+                    <span class="price__was">R 1,499.99</span>
+                    <span class="price__note">VAT included. Free delivery anywhere in South Africa.</span>
+                </div>
+            </div>
+        </article>
+
+        <!-- Checkout -->
+        <section class="checkout">
+            <div class="checkout__head">
+                <h2 class="checkout__title">Checkout</h2>
+                <p class="checkout__sub">
+                    Add your details and we'll take you to BobPay to finish paying.
+                </p>
+            </div>
+
+            <form id="bobpay-form" class="form" method="POST">
+                <!-- Values the server needs. Keep them as they are. -->
+                <input type="hidden" id="account_code" name="account_code" value="BBT001">
+                <input type="hidden" id="amount" name="amount" value="99999">
+                <input type="hidden" id="currency" name="currency" value="ZAR">
+                <input type="hidden" id="reference" name="reference" value="">
+                <input type="hidden" id="success_url" name="success_url" value="">
+                <input type="hidden" id="cancel_url" name="cancel_url" value="">
+                <input type="hidden" id="notify_url" name="notify_url" value="">
+
+                <div class="field">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+                    <p class="hint">We'll send the receipt here.</p>
+                </div>
+
+                <div class="field">
+                    <label for="phone">Mobile number</label>
+                    <input type="tel" id="phone" name="phone" placeholder="+27 82 123 4567" autocomplete="tel" required>
+                    <p class="hint">For payment updates from BobPay.</p>
+                </div>
+
+                <div class="field">
+                    <span class="field__label">Pay with</span>
+                    <div class="pay-methods">
+                        <label class="method">
+                            <input type="radio" name="payment_method" value="card" checked>
+                            <span class="method__box">
+                                <span class="method__dot"></span>
+                                <span class="method__label">Card</span>
+                            </span>
+                        </label>
+
+                        <label class="method">
+                            <input type="radio" name="payment_method" value="eft">
+                            <span class="method__box">
+                                <span class="method__dot"></span>
+                                <span class="method__label">Instant EFT</span>
+                            </span>
+                        </label>
+
+                        <label class="method">
+                            <input type="radio" name="payment_method" value="wallet">
+                            <span class="method__box">
+                                <span class="method__dot"></span>
+                                <span class="method__label">Wallet</span>
+                            </span>
+                        </label>
+
+                        <label class="method">
+                            <input type="radio" name="payment_method" value="bank_transfer">
+                            <span class="method__box">
+                                <span class="method__dot"></span>
+                                <span class="method__label">Bank transfer</span>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="summary">
+                    <div class="summary__row"><span>AudioPro X1</span><span>R 999.99</span></div>
+                    <div class="summary__row"><span>Delivery</span><span>Free</span></div>
+                    <div class="summary__row"><span>VAT</span><span>Included</span></div>
+                    <div class="summary__total"><span>Total</span><span>R 999.99</span></div>
+                </div>
+
+                <button type="submit" class="pay-button">
+                    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="4.5" y="8.5" width="11" height="8" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M7 8.5V6.5a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                    <span>Pay R 999.99</span>
+                </button>
+
+                <p class="reassure">
+                    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.8l6 2.4v4.3c0 3.6-2.5 6.5-6 7.7-3.5-1.2-6-4.1-6-7.7V5.2l6-2.4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M7.2 10.2l1.9 1.9 3.7-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span>You'll finish on BobPay's secure page. We never see your card details.</span>
+                </p>
+
+                <div id="bobpay-container"></div>
+            </form>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="site-footer__inner">
+            <p>© 2026 Binary Bit Technologies · Account BBT001</p>
+            <div class="footer-links">
+                <a href="mailto:workoabusa@gmail.com">workoabusa@gmail.com</a>
+                <a href="tel:+27648322246">+27 64 832 2246</a>
+            </div>
+            <p>Payments handled by BobPay.</p>
+        </div>
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="mock_server.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

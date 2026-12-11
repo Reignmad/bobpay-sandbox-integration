@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment received · Binary Bit Technologies</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="result-page">
+        <div class="result-card">
+            <div class="result-mark result-mark--ok">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+
+            <h1 class="result-title">Payment received</h1>
+            <p class="result-lead">
+                Thank you. Your order is confirmed and we'll email you the moment it ships.
+            </p>
+
+            <div class="receipt">
+                <div class="receipt__row">
+                    <span class="label">Order number</span>
+                    <span class="value" id="order-number">-</span>
+                </div>
+                <div class="receipt__row">
+                    <span class="label">Item</span>
+                    <span class="value">AudioPro X1 Wireless Headphones</span>
+                </div>
+                <div class="receipt__row">
+                    <span class="label">Paid with</span>
+                    <span class="value">BobPay</span>
+                </div>
+                <div class="receipt__total">
+                    <span>Total paid</span>
+                    <span>R 999.99</span>
+                </div>
+            </div>
+
+            <div class="result-actions">
+                <a href="/checkout" class="btn">Back to the store</a>
+                <a href="mailto:workoabusa@gmail.com" class="btn btn-secondary">Email us about this order</a>
+            </div>
+
+            <p class="result-foot">
+                A receipt is on its way to your inbox. If it doesn't arrive, write to
+                <a href="mailto:workoabusa@gmail.com">workoabusa@gmail.com</a> or call
+                <a href="tel:+27648322246">+27 64 832 2246</a>.
+            </p>
+        </div>
+    </main>
+
+    <script>
+        // Show the order reference passed back in the URL, if there is one.
+        const urlParams = new URLSearchParams(window.location.search);
+        const orderId = urlParams.get('order_id') || urlParams.get('custom_payment_id');
+        if (orderId) {
+            document.getElementById('order-number').textContent = orderId;
+        }
+    </script>
+</body>
+</html>

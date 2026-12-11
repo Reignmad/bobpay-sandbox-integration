@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connection test · Binary Bit Technologies</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="result-page">
+        <div class="result-card" style="max-width: 480px;">
+            <p class="eyebrow">Diagnostics</p>
+            <h1 class="result-title" style="margin-top: 8px;">Connection test</h1>
+            <p class="result-lead">
+                If you can read this, the server is serving pages. Press the button to
+                confirm it answers requests.
+            </p>
+
+            <div class="result-actions">
+                <button id="testButton" class="btn">Test server connection</button>
+            </div>
+
+            <div id="result" class="test-result" aria-live="polite"></div>
+        </div>
+    </main>
+
+    <script>
+        document.getElementById('testButton').addEventListener('click', async function () {
+            const result = document.getElementById('result');
+            result.innerHTML = `
+                <div class="status-message processing">
+                    <h3>Checking…</h3>
+                    <p>Asking the server for a page.</p>
+                </div>
+            `;
+
+            try {
+                const response = await fetch('/');
+                if (response.ok) {
+                    result.innerHTML = `
+                        <div class="status-message success">
+                            <h3>Server reached</h3>
+                            <p>The server answered with ${response.status}. Everything is wired up.</p>
+                        </div>
+                    `;
+                } else {
+                    result.innerHTML = `
+                        <div class="status-message error">
+                            <h3>Server answered, but not well</h3>
+                            <p>It returned ${response.status}. Check the server console.</p>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                result.innerHTML = `
+                    <div class="status-message error">
+                        <h3>Couldn't reach the server</h3>
+                        <p>${error.message}</p>
+                    </div>
+                `;
+            }
+        });
+    </script>
+</body>
+</html>

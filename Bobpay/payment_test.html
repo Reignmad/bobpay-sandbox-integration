@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BobPay sandbox test · Binary Bit Technologies</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="site-header__inner">
+            <a href="/" class="brand">
+                <span class="brand__mark">B</span>
+                <span>
+                    <span class="brand__name">Binary Bit Technologies</span>
+                    <span class="brand__meta">BobPay sandbox · BBT001</span>
+                </span>
+            </a>
+            <p class="header-help">
+                <a href="/checkout">Preview the customer checkout</a>
+            </p>
+        </div>
+    </header>
+
+    <main class="test-shell">
+        <div class="test-intro">
+            <p class="eyebrow">Sandbox</p>
+            <h1>Send a test payment</h1>
+            <p>
+                This form creates a real payment intent in BobPay's sandbox, so you can
+                check your account, keys, and callback URLs end to end. No money moves.
+            </p>
+        </div>
+
+        <section class="panel">
+            <h2>Your account</h2>
+            <dl class="cred-list">
+                <div class="cred"><dt>Business</dt><dd>Binary Bit Technologies</dd></div>
+                <div class="cred"><dt>Email</dt><dd>workoabusa@gmail.com</dd></div>
+                <div class="cred"><dt>Contact</dt><dd>+27 64 832 2246</dd></div>
+                <div class="cred"><dt>Account code</dt><dd>BBT001</dd></div>
+                <div class="cred"><dt>API key</dt><dd>Set on the server</dd></div>
+                <div class="cred"><dt>Passphrase</dt><dd>Set on the server</dd></div>
+            </dl>
+            <div class="notice notice--calm" style="margin: 18px 0 0;">
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.8l6 2.4v4.3c0 3.6-2.5 6.5-6 7.7-3.5-1.2-6-4.1-6-7.7V5.2l6-2.4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 7v3.5M10 13h.01" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                <span>Credentials live in the <code>.env</code> file on the server. They're never sent to the browser.</span>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Payment details</h2>
+            <form id="paymentForm" class="test-form">
+                <div class="two-col">
+                    <div class="field">
+                        <label for="amount">Amount (ZAR)</label>
+                        <input type="number" id="amount" name="amount" value="100.00" step="0.01" min="1" required>
+                    </div>
+                    <div class="field">
+                        <label for="payment_method">Payment method</label>
+                        <select id="payment_method" name="payment_method">
+                            <option value="">Any available method</option>
+                            <option value="instant-eft">Instant EFT</option>
+                            <option value="credit-card">Credit / debit card</option>
+                            <option value="account-balance">Account balance</option>
+                            <option value="pay-shap">PayShap</option>
+                            <option value="capitec-pay">Capitec Pay</option>
+                            <option value="scan-to-pay">Scan to Pay</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="two-col">
+                    <div class="field">
+                        <label for="email">Customer email</label>
+                        <input type="email" id="email" name="email" value="customer@example.com" required>
+                    </div>
+                    <div class="field">
+                        <label for="phone">Customer phone</label>
+                        <input type="tel" id="phone" name="phone" value="+27821234567" required>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="item_name">Item name</label>
+                    <input type="text" id="item_name" name="item_name" value="AudioPro X1 Wireless Headphones" required>
+                </div>
+
+                <div class="field">
+                    <label for="item_description">Item description</label>
+                    <input type="text" id="item_description" name="item_description" value="Premium wireless headphones with ANC" required>
+                </div>
+
+                <div class="field">
+                    <label for="custom_payment_id">Your reference</label>
+                    <input type="text" id="custom_payment_id" name="custom_payment_id" value="BBT-TEST-001" required>
+                    <p class="hint">Use something you'll recognise in the BobPay dashboard.</p>
+                </div>
+
+                <button type="submit" class="pay-button">
+                    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="4.5" y="8.5" width="11" height="8" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M7 8.5V6.5a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                    <span>Create sandbox payment</span>
+                </button>
+            </form>
+
+            <div id="result" class="test-result" aria-live="polite"></div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="site-footer__inner">
+            <p>© 2026 Binary Bit Technologies · Account BBT001</p>
+            <div class="footer-links">
+                <a href="mailto:workoabusa@gmail.com">workoabusa@gmail.com</a>
+                <a href="tel:+27648322246">+27 64 832 2246</a>
+            </div>
+            <p>Payments handled by BobPay.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('paymentForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = `
+                <div class="status-message processing">
+                    <h3>Creating your payment</h3>
+                    <p>Talking to BobPay's sandbox now.</p>
+                </div>
+            `;
+
+            const amount = document.getElementById('amount').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const itemName = document.getElementById('item_name').value;
+            const itemDescription = document.getElementById('item_description').value;
+            const customPaymentId = document.getElementById('custom_payment_id').value;
+            const paymentMethod = document.getElementById('payment_method').value;
+
+            const paymentData = {
+                amount: parseFloat(amount),
+                email: email,
+                mobile_number: phone,
+                item_name: itemName,
+                item_description: itemDescription,
+                custom_payment_id: customPaymentId,
+                notify_url: window.location.origin + '/webhook',
+                success_url: window.location.origin + '/success.html',
+                pending_url: window.location.origin + '/pending.html',
+                cancel_url: window.location.origin + '/cancel.html',
+                recipient_account_code: 'BBT001'
+            };
+
+            if (paymentMethod) {
+                paymentData.payment_method = paymentMethod;
+            }
+
+            try {
+                const response = await fetch('/create-payment', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(paymentData)
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    resultDiv.innerHTML = `
+                        <div class="status-message success">
+                            <h3>Payment created</h3>
+                            <p>Open it here: <a href="${data.url}" target="_blank" rel="noopener">${data.url}</a></p>
+                            <p class="status-ref">Taking you there in a moment.</p>
+                        </div>
+                    `;
+
+                    setTimeout(() => {
+                        window.location.href = data.url;
+                    }, 2000);
+                } else {
+                    const errorData = await response.json();
+                    resultDiv.innerHTML = `
+                        <div class="status-message error">
+                            <h3>Couldn't create the payment</h3>
+                            <p>${errorData.details || errorData.error || 'BobPay returned an error.'}</p>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                console.error('Payment error:', error);
+                resultDiv.innerHTML = `
+                    <div class="status-message error">
+                        <h3>Couldn't reach the server</h3>
+                        <p>${error.message || 'Something went wrong. Try again.'}</p>
+                    </div>
+                `;
+            }
+        });
+    </script>
+</body>
+</html>

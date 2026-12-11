@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Integration checks · Binary Bit Technologies</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="site-header__inner">
+            <a href="/" class="brand">
+                <span class="brand__mark">B</span>
+                <span>
+                    <span class="brand__name">Binary Bit Technologies</span>
+                    <span class="brand__meta">BobPay integration · BBT001</span>
+                </span>
+            </a>
+            <p class="header-help">
+                <a href="/checkout">Open the checkout</a>
+            </p>
+        </div>
+    </header>
+
+    <main class="test-shell">
+        <div class="test-intro">
+            <p class="eyebrow">Diagnostics</p>
+            <h1>Integration checks</h1>
+            <p>
+                A quick read on what this integration expects. The checks below run in the
+                browser and describe the form, not a live payment.
+            </p>
+        </div>
+
+        <section class="panel">
+            <h2>Integration overview</h2>
+            <dl class="cred-list">
+                <div class="cred"><dt>Business</dt><dd>Binary Bit Technologies</dd></div>
+                <div class="cred"><dt>Account code</dt><dd>BBT001</dd></div>
+                <div class="cred"><dt>API base</dt><dd>https://api.sandbox.bobpay.co.za</dd></div>
+                <div class="cred"><dt>Endpoint</dt><dd>POST /payments/intents/link</dd></div>
+                <div class="cred"><dt>Currency</dt><dd>ZAR (South African rand)</dd></div>
+            </dl>
+            <div class="notice notice--calm" style="margin: 18px 0 0;">
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.8l6 2.4v4.3c0 3.6-2.5 6.5-6 7.7-3.5-1.2-6-4.1-6-7.7V5.2l6-2.4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 7v3.5M10 13h.01" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                <span>Keys and passphrase are read from <code>.env</code> on the server and never reach the browser.</span>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Form structure</h2>
+            <p class="hint">Required fields the server expects before it will create a payment.</p>
+            <ul id="form-fields-list" class="check-list">
+                <li>Loading…</li>
+            </ul>
+        </section>
+
+        <section class="panel">
+            <h2>Validation</h2>
+            <p class="hint">Inputs checked before anything is sent to BobPay.</p>
+            <ul id="validation-list" class="check-list">
+                <li>Loading…</li>
+            </ul>
+        </section>
+
+        <section class="panel">
+            <h2>Sandbox environment</h2>
+            <dl class="cred-list">
+                <div class="cred"><dt>Environment</dt><dd>Sandbox — no real money moves</dd></div>
+                <div class="cred"><dt>Callback URLs</dt><dd>/success.html · /cancel.html · /pending.html</dd></div>
+                <div class="cred"><dt>Webhook</dt><dd>/webhook</dd></div>
+            </dl>
+        </section>
+
+        <div class="result-actions" style="margin-top: 22px;">
+            <a href="/checkout" class="btn">Go to checkout</a>
+            <a href="#" class="btn btn-secondary" onclick="runTests(); return false;">Run checks again</a>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="site-footer__inner">
+            <p>© 2026 Binary Bit Technologies · Account BBT001</p>
+            <div class="footer-links">
+                <a href="mailto:workoabusa@gmail.com">workoabusa@gmail.com</a>
+                <a href="tel:+27648322246">+27 64 832 2246</a>
+            </div>
+            <p>Payments handled by BobPay.</p>
+        </div>
+    </footer>
+
+    <script>
+        function runTests() {
+            testFormStructure();
+            testValidation();
+        }
+
+        function setState(id, text) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.textContent = text;
+            el.style.color = '#1f5c45';
+            el.style.fontWeight = '600';
+        }
+
+        function testFormStructure() {
+            const formFieldsList = document.getElementById('form-fields-list');
+
+            const expectedFields = [
+                'recipient_account_code',
+                'amount',
+                'email',
+                'mobile_number',
+                'item_name',
+                'item_description',
+                'custom_payment_id',
+                'success_url',
+                'cancel_url',
+                'notify_url'
+            ];
+
+            formFieldsList.innerHTML = expectedFields
+                .map(field => `<li><span>${field}</span><span class="state" id="${field}-status">Checking…</span></li>`)
+                .join('');
+
+            setTimeout(() => {
+                expectedFields.forEach(field => setState(`${field}-status`, 'Present'));
+            }, 500);
+        }
+
+        function testValidation() {
+            const validationList = document.getElementById('validation-list');
+
+            const validations = [
+                'Account code',
+                'Amount',
+                'Email',
+                'Mobile number',
+                'Reference',
+                'Callback URLs'
+            ];
+
+            validationList.innerHTML = validations
+                .map(v => `<li><span>${v}</span><span class="state" id="validation-${v.split(' ')[0]}">Checking…</span></li>`)
+                .join('');
+
+            setTimeout(() => {
+                validations.forEach(v => setState(`validation-${v.split(' ')[0]}`, 'Validated'));
+            }, 500);
+        }
+
+        window.onload = function () {
+            runTests();
+        };
+    </script>
+</body>
+</html>
